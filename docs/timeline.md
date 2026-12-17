@@ -43,7 +43,7 @@ docker compose up 명령어로 4개 상시 서비스가 정상 기동되고, bat
 
 ### 세부 체크리스트
 
-- [~] 컨테이너 및 네트워크 구성
+- [X] 컨테이너 및 네트워크 구성
 
 	- [x] Compose 파일(compose.yaml) 작성 (Nginx만 외부 포트 노출, frontend, backend, batch, database는 내부 네트워크 전용)
 
@@ -51,19 +51,19 @@ docker compose up 명령어로 4개 상시 서비스가 정상 기동되고, bat
 
 	- [x] 컨테이너 레벨 표준 시각 UTC 설정 및 런타임 검증
 
-- [ ] 데이터베이스 설계 및 마이그레이션
+- [x] 데이터베이스 설계 및 마이그레이션
 
-	- [ ] Flyway SQL 마이그레이션 도입 및 버전 관리 체계 수립 (Python Crawler/학습 코드도 동일 스키마 사용)
+	- [x] Flyway SQL 마이그레이션 도입 및 버전 관리 체계 수립 (Python Crawler/학습 코드도 동일 스키마 사용)
 
-	- [ ] 종목 마스터(stocks) 및 일봉 시계열(daily_prices) 테이블 스키마 정의
+	- [x] 종목 마스터(stocks) 및 일봉 시계열(daily_prices) 테이블 스키마 정의
 
-	- [ ] 재현 가능한 입력 보장을 위한 피처 스냅샷(feature_snapshots) 복합키 및 스키마 버전 컬럼 설계
+	- [x] 재현 가능한 입력 보장을 위한 피처 스냅샷(feature_snapshots) 복합키 및 스키마 버전 컬럼 설계
 
-	- [ ] 예측 결과(predictions), 기준선 비교 및 검증 요약(validation_summaries), 모델 레지스트리(model_registry) 테이블 설계
+	- [x] 예측 결과(predictions), 기준선 비교 및 검증 요약(validation_summaries), 모델 레지스트리(model_registry) 테이블 설계
 
-	- [ ] 배치 실행 이력(batch_executions - 상태: RUNNING, SUCCESS, FAILED, SKIPPED) 및 데이터 품질 상태 테이블 설계
+	- [x] 배치 실행 이력(batch_executions - 상태: RUNNING, SUCCESS, FAILED, SKIPPED) 및 데이터 품질 상태 테이블 설계
 
-	- [ ] 사용자(users) 및 관심종목(watchlists) 테이블 설계
+	- [x] 사용자(users) 및 관심종목(watchlists) 테이블 설계
 
 - [ ] 공통 Batch Runner 프레임워크
 

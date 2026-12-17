@@ -24,6 +24,8 @@ docker compose up --build -d
 docker compose ps
 ```
 
+PostgreSQL 스키마는 `database/migrations`의 Flyway 마이그레이션으로 생성됩니다.
+
 Compose는 상시 실행 서비스 4개(`database`, `backend`, `frontend`, `nginx`)를 시작합니다. `batch` 서비스는 필요할 때 한 번씩 실행하도록 구성되어 있습니다. 호스트에 포트를 공개하는 서비스는 Nginx뿐이며, 기본 주소는 <http://localhost:8080>입니다.
 
 Nginx와 backend의 상태 확인 주소:
