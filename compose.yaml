@@ -120,6 +120,7 @@ services:
       DB_NAME: ${POSTGRES_DB:-candle_pred}
       DB_USER: ${POSTGRES_USER:-candle_pred}
       DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (copy .env.example)}
+      DISCORD_WEBHOOK_URL: ${DISCORD_WEBHOOK_URL:-}
       TZ: UTC
     depends_on:
       database:

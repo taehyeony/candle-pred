@@ -45,7 +45,9 @@ docker compose run --rm batch predictor
 docker compose run --rm batch daily
 ```
 
-현재는 placeholder 명령으로, 메시지만 출력하고 실제 파이프라인을 실행하지 않습니다.
+Batch Runner는 실행 상태와 결과를 `batch_executions`에 기록합니다. Discord 알림은
+`.env`에 `DISCORD_WEBHOOK_URL`을 설정한 경우에만 전송됩니다. 현재 Crawler와 Predictor
+파이프라인은 아직 구현되지 않았으므로 해당 명령은 실패 상태를 기록하고 종료됩니다.
 
 ## 자주 사용하는 명령
 

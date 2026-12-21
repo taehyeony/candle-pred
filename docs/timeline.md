@@ -29,7 +29,7 @@
 
 ### 목표
 
-단일 호스트 환경에서 동작할 5개 Docker Compose 서비스(database, batch, backend, frontend, nginx)의 네트워크 경계를 설정합니다. database, backend, frontend, nginx는 상시 실행하고 batch는 일일 작업 때 일회성으로 실행하며, PostgreSQL 스키마와 Flyway 마이그레이션 환경을 구축합니다.
+단일 호스트 환경에서 동작할 5개 애플리케이션 서비스(database, batch, backend, frontend, nginx)의 네트워크 경계를 설정합니다. database, backend, frontend, nginx는 상시 실행하고 batch는 일일 작업 때 일회성으로 실행합니다. 별도의 일회성 Flyway 서비스가 PostgreSQL 마이그레이션을 적용합니다.
 
 ### 완료 기준 (Definition of Done)
 
@@ -39,7 +39,7 @@ docker compose up 명령어로 4개 상시 서비스가 정상 기동되고, bat
 
 마이그레이션 도구를 통해 초기 테이블(종목, 시세, 피처 스냅샷, 예측, 모델 레지스트리, 배치 로그, 사용자/관심종목)이 오류 없이 생성된다.
 
-> 현재 Frontend, Backend, Batch 구현 소스가 없어 컨테이너 연결 검증용 임시 placeholder를 사용합니다. 실제 Next.js, Spring Boot, Batch 코드로 교체하고 Compose 런타임 검증을 통과하기 전까지 이 영역은 부분 완료로 취급합니다.
+> Frontend와 Backend는 컨테이너 연결 검증용 placeholder를 사용하며, 공통 Batch Runner만 Phase 1 범위에서 구현합니다. 실제 Next.js/Spring Boot 기능과 Crawler/Predictor 파이프라인은 해당 후속 Phase에서 구현합니다. Phase 1 완료 여부는 위 완료 기준의 Compose 런타임 검증으로 판단합니다.
 
 ### 세부 체크리스트
 
@@ -65,9 +65,9 @@ docker compose up 명령어로 4개 상시 서비스가 정상 기동되고, bat
 
 	- [x] 사용자(users) 및 관심종목(watchlists) 테이블 설계
 
-- [ ] 공통 Batch Runner 프레임워크
+- [x] 공통 Batch Runner 프레임워크
 
-	- [ ] Discord 웹훅 연동 공통 알림 모듈(NotifierModule) 구현 (성공/실패/재시도 결과 포맷팅)
+	- [x] Discord 웹훅 연동 공통 알림 모듈(NotifierModule) 구현 (성공/실패/재시도 결과 포맷팅)
 
 ## Phase 2: 데이터 수집 및 피처 엔지니어링 (Crawler)
 
