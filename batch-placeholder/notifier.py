@@ -14,7 +14,14 @@ class DiscordNotifier:
     """Batch 이벤트를 선택적으로 Discord 웹훅에 전송한다."""
 
     def __init__(self, webhook_url=None):
-        """Discord 웹훅 주소를 검증하고 알림 전송기를 초기화한다."""
+        """Discord 웹훅 주소를 검증하고 알림 전송기를 초기화한다.
+
+        Args:
+            webhook_url: 사용할 Discord 웹훅 URL. 생략하면 알림을 보내지 않는다.
+
+        Raises:
+            ValueError: URL이 지원하는 Discord 웹훅 형식이 아닌 경우.
+        """
         self._webhook_url = webhook_url
         if webhook_url:
             parsed_url = urlparse(webhook_url)
@@ -29,7 +36,11 @@ class DiscordNotifier:
 
     @classmethod
     def from_environment(cls):
-        """환경 변수에서 웹훅 주소를 읽어 알림 전송기를 만든다."""
+        """환경 변수에서 웹훅 주소를 읽어 알림 전송기를 만든다.
+
+        Returns:
+            환경 변수 설정에 맞게 초기화한 알림 전송기.
+        """
         webhook_url = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
         if not webhook_url:
             logger.info(
@@ -40,7 +51,14 @@ class DiscordNotifier:
 
     @staticmethod
     def format_message(event):
-        """Batch 실행 이벤트를 Discord 메시지 문자열로 변환한다."""
+        """Batch 완료 이벤트를 Discord 메시지 문자열로 변환한다.
+
+        Args:
+            event: 메시지로 변환할 배치 완료 이벤트.
+
+        Returns:
+            Discord 전송 제한에 맞춰 최대 1,900자로 자른 메시지.
+        """
         result = event.result
         lines = [
             f"[Batch {event.status}] {event.module_name}",
@@ -62,7 +80,14 @@ class DiscordNotifier:
         return "\n".join(lines)[:1900]
 
     def notify(self, event):
-        """실행 결과를 설정된 Discord 웹훅으로 전송한다."""
+        """실행 결과를 설정된 Discord 웹훅으로 전송한다.
+
+        Args:
+            event: 전송할 배치 완료 이벤트.
+
+        Note:
+            전송 오류는 호출자에게 전파하지 않고 로그에 기록한다.
+        """
         if not self._webhook_url:
             return
 

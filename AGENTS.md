@@ -16,3 +16,10 @@
 
 - The workspace currently contains project documentation but no application source or build/test manifests. Do not invent build or test commands; inspect the files as implementation is added, run available focused checks, and state clearly when a check cannot yet run.
 - Keep architecture and roadmap documentation synchronized when approved system decisions change.
+
+## Python Documentation Style
+
+- Write Python module, class, and function docstrings in Korean using the Google-style docstring format.
+- Use concise summary lines; add `Args`, `Returns`, `Raises`, or `Attributes` sections when they clarify a non-obvious contract. Keep data-class fields documented under `Attributes` when their meaning is not self-evident.
+- Prefer docstrings for API and behavior documentation. Add inline comments only when they explain non-obvious reasoning; do not narrate what the next line of code already says.
+- Apply the same conventions to production code and tests.
